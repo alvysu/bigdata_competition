@@ -1,0 +1,69 @@
+PT01
+PT02
+PT03
+PT04
+PT05
+PT06
+PT07
+PT08
+PT09
+PT10
+PT11
+PT12
+PT13
+TC01
+TC02
+TC03
+TC04
+TC05
+TC06
+TC07
+TC08
+Spindle Motor
+X Motor
+Z Motor
+Disp. X_lag_1
+Disp. X_lag_3
+Disp. X_lag_5
+Disp. X_lag_10
+Disp. X_lag_15
+Disp. X_lag_30
+Disp. X_lag_60
+Disp. Z_lag_1
+Disp. Z_lag_3
+Disp. Z_lag_5
+Disp. Z_lag_10
+Disp. Z_lag_15
+Disp. Z_lag_30
+Disp. Z_lag_60
+Disp. X_rolling_mean_120
+Disp. X_rolling_std_120
+Disp. X_rolling_min_120
+Disp. X_rolling_max_120
+Disp. X_rolling_median_120
+Disp. Z_rolling_mean_120
+Disp. Z_rolling_std_120
+Disp. Z_rolling_min_120
+Disp. Z_rolling_max_120
+Disp. Z_rolling_median_120
+Disp. X_diff_1
+Disp. X_diff_2
+Disp. Z_diff_1
+Disp. Z_diff_2
+temp_mean
+temp_std
+temp_max
+temp_min
+temp_range
+Disp. X_above_threshold
+Disp. X_threshold_ratio
+Disp. Z_above_threshold
+Disp. Z_threshold_ratio
+hour
+minute
+second
+time_since_start
+hour_sin
+hour_cos
+minute_sin
+minute_cos

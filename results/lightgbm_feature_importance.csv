@@ -1,0 +1,70 @@
+﻿feature,importance
+Disp. X_threshold_ratio,2021
+Disp. X_diff_1,1206
+Disp. X_lag_1,1136
+Disp. X_diff_2,748
+PT10,430
+Disp. X_rolling_mean_120,309
+Disp. X_rolling_median_120,307
+Disp. Z_threshold_ratio,275
+TC08,199
+Disp. X_rolling_min_120,150
+TC07,143
+PT01,131
+time_since_start,121
+PT03,115
+PT02,106
+PT09,105
+Disp. X_rolling_std_120,95
+Disp. Z_rolling_min_120,92
+Disp. X_rolling_max_120,74
+TC04,73
+Spindle Motor,72
+Disp. X_above_threshold,64
+PT08,63
+Disp. Z_rolling_mean_120,59
+PT04,55
+PT06,53
+TC02,49
+PT11,45
+Disp. Z_diff_2,42
+Disp. Z_diff_1,42
+TC03,41
+Disp. Z_lag_1,39
+TC05,37
+Disp. Z_rolling_std_120,34
+PT07,33
+Disp. Z_rolling_max_120,31
+Disp. Z_rolling_median_120,31
+PT13,27
+PT05,27
+Disp. X_lag_15,26
+TC01,26
+Disp. X_lag_30,23
+TC06,21
+PT12,20
+X Motor,20
+Z Motor,20
+Disp. Z_lag_10,17
+Disp. Z_lag_15,17
+Disp. X_lag_60,14
+Disp. Z_lag_3,14
+Disp. X_lag_5,14
+Disp. X_lag_10,12
+Disp. X_lag_3,11
+Disp. Z_lag_60,11
+Disp. Z_lag_30,9
+Disp. Z_lag_5,9
+Disp. Z_above_threshold,6
+temp_max,0
+temp_min,0
+temp_range,0
+temp_std,0
+temp_mean,0
+hour,0
+minute,0
+second,0
+hour_sin,0
+hour_cos,0
+minute_sin,0
+minute_cos,0
