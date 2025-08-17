@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple, Any
 import numpy as np
 import pandas as pd
+from datetime import datetime
 
 # 導入自定義模組
 from data_loader import DataLoader
@@ -45,6 +46,8 @@ class ModelTrainer:
         self.feature_engineer = None
         self.models = {}
         self.results = {}
+        self.training_results = {}  # 恢復這個屬性
+        self.feature_names = []
         
         # 創建輸出目錄
         self._create_output_directories()
@@ -235,7 +238,18 @@ class ModelTrainer:
                 
                 # 保存模型
                 model_save_path = os.path.join(OUTPUT_CONFIG['model_save_path'], f"dl_{model_name}")
-                model.save_model(model_save_path)
+                try:
+                    model.save_model(model_save_path)
+                    logger.info(f"深度學習模型 {model_name} 已保存到: {model_save_path}")
+                except Exception as e:
+                    logger.error(f"保存深度學習模型 {model_name} 失敗: {e}")
+                    # 嘗試創建目錄後再保存
+                    os.makedirs(os.path.dirname(model_save_path), exist_ok=True)
+                    try:
+                        model.save_model(model_save_path)
+                        logger.info(f"深度學習模型 {model_name} 已保存到: {model_save_path}")
+                    except Exception as e2:
+                        logger.error(f"重試保存深度學習模型 {model_name} 仍然失敗: {e2}")
                 
                 self.models[f"dl_{model_name}"] = model
                 
@@ -282,12 +296,15 @@ class ModelTrainer:
         """保存訓練結果"""
         logger.info("保存訓練結果...")
         
+        # 將results複製到training_results
+        self.training_results = self.results.copy()
+        
         # 保存評估結果
         results_save_path = os.path.join(OUTPUT_CONFIG['results_save_path'], 'training_results.json')
         
         # 轉換numpy類型為Python原生類型
         results_to_save = {}
-        for model_name, metrics in self.results.items():
+        for model_name, metrics in self.training_results.items():
             results_to_save[model_name] = {}
             for metric_name, value in metrics.items():
                 if isinstance(value, np.number):
@@ -307,6 +324,95 @@ class ModelTrainer:
                 f.write(f"{feature}\n")
         
         logger.info(f"特徵名稱已保存到: {feature_names_save_path}")
+        
+        # 比較並更新最佳結果
+        self.compare_and_update_best_results()
+    
+    def compare_and_update_best_results(self) -> None:
+        """比較當前結果與最佳結果，如果更好則更新"""
+        logger.info("比較當前結果與最佳結果...")
+        
+        best_results_file = os.path.join(OUTPUT_CONFIG['results_save_path'], 'best_results.json')
+        
+        # 計算當前結果的整體分數
+        current_score = self.calculate_overall_score(self.training_results)
+        
+        # 檢查是否存在最佳結果文件
+        if os.path.exists(best_results_file):
+            try:
+                with open(best_results_file, 'r', encoding='utf-8') as f:
+                    best_results = json.load(f)
+                best_score = best_results.get('overall_score', 0)
+                
+                logger.info(f"當前結果分數: {current_score:.6f}")
+                logger.info(f"最佳結果分數: {best_score:.6f}")
+                
+                if current_score > best_score:
+                    # 當前結果更好，更新最佳結果
+                    best_results = {
+                        'overall_score': current_score,
+                        'timestamp': datetime.now().isoformat(),
+                        'results': self.training_results,
+                        'feature_names': self.feature_names,
+                        'model_config': MODEL_CONFIG
+                    }
+                    
+                    with open(best_results_file, 'w', encoding='utf-8') as f:
+                        json.dump(best_results, f, indent=2, ensure_ascii=False)
+                    
+                    logger.info("🎉 新的最佳結果！已更新best_results.json")
+                else:
+                    logger.info("📊 當前結果未超越最佳結果")
+                    
+            except Exception as e:
+                logger.error(f"讀取最佳結果文件失敗: {e}")
+                self.create_initial_best_results(best_results_file, current_score)
+        else:
+            # 創建初始最佳結果
+            self.create_initial_best_results(best_results_file, current_score)
+    
+    def create_initial_best_results(self, best_results_file: str, current_score: float) -> None:
+        """創建初始最佳結果文件"""
+        best_results = {
+            'overall_score': current_score,
+            'timestamp': datetime.now().isoformat(),
+            'results': self.training_results,
+            'feature_names': self.feature_names,
+            'model_config': MODEL_CONFIG
+        }
+        
+        with open(best_results_file, 'w', encoding='utf-8') as f:
+            json.dump(best_results, f, indent=2, ensure_ascii=False)
+        
+        logger.info("📝 創建初始最佳結果文件")
+    
+    def calculate_overall_score(self, results: Dict[str, Any]) -> float:
+        """計算整體分數（用於比較）"""
+        # 使用加權RMSE作為整體分數
+        # 分數越高越好，所以我們取負值
+        overall_scores = []
+        
+        for model_name, metrics in results.items():
+            if model_name == 'ensemble':
+                # 集成模型給予更高權重
+                if 'overall_rmse' in metrics:
+                    overall_scores.append(-metrics['overall_rmse'] * 1.2)
+                else:
+                    # 如果沒有overall_rmse，計算一個
+                    x_rmse = metrics.get('Disp.X_rmse', 1.0)
+                    z_rmse = metrics.get('Disp.Z_rmse', 1.0)
+                    overall_scores.append(-(x_rmse + z_rmse) / 2 * 1.2)
+            else:
+                # 單一模型
+                if 'overall_rmse' in metrics:
+                    overall_scores.append(-metrics['overall_rmse'])
+                else:
+                    x_rmse = metrics.get('Disp.X_rmse', 1.0)
+                    z_rmse = metrics.get('Disp.Z_rmse', 1.0)
+                    overall_scores.append(-(x_rmse + z_rmse) / 2)
+        
+        # 返回平均分數
+        return sum(overall_scores) / len(overall_scores) if overall_scores else 0.0
     
     def run_training(self, train_data_path: str, test_data_path: str = None):
         """

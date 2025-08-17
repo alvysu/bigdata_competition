@@ -1,23 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-機器學習和深度學習模型模組
+車床熱變位預測模型定義
 """
 
-import numpy as np
-import pandas as pd
-from typing import Dict, List, Tuple, Optional, Any
+import os
 import logging
 import joblib
-import os
-from pathlib import Path
-
-# 機器學習模型
+import numpy as np
+import pandas as pd
+from typing import Dict, List, Tuple, Any, Optional
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression, Ridge, Lasso
-from sklearn.svm import SVR
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import cross_val_score, GridSearchCV
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+
+# 設定日誌
+logger = logging.getLogger(__name__)
 
 # 深度學習模型
 try:
@@ -28,12 +24,6 @@ try:
 except ImportError:
     TENSORFLOW_AVAILABLE = False
     logging.warning("TensorFlow未安裝，深度學習功能將不可用")
-
-from config import MODEL_CONFIG, OUTPUT_CONFIG
-
-# 設定日誌
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 class MLModel:
     """機器學習模型基類"""
@@ -635,40 +625,3 @@ def create_dl_model(model_type: str, model_params: Dict[str, Any] = None) -> DLM
         return TransformerModel(model_params)
     else:
         raise ValueError(f"不支援的深度學習模型類型: {model_type}")
-
-def main():
-    """主函數 - 用於測試"""
-    # 創建示例數據
-    np.random.seed(42)
-    n_samples = 1000
-    n_features = 100
-    
-    X = np.random.randn(n_samples, n_features)
-    y = np.random.randn(n_samples, 2)
-    
-    print(f"示例數據形狀: X={X.shape}, y={y.shape}")
-    
-    # 測試機器學習模型
-    print("\n=== 測試機器學習模型 ===")
-    
-    # 隨機森林
-    rf_model = RandomForestModel()
-    rf_model.train(X, y)
-    rf_metrics = rf_model.evaluate(X, y)
-    print(f"隨機森林模型評估: {rf_metrics}")
-    
-    # 測試深度學習模型
-    if TENSORFLOW_AVAILABLE:
-        print("\n=== 測試深度學習模型 ===")
-        
-        # LSTM模型
-        lstm_model = LSTMModel()
-        lstm_model.build_model(X.shape, y.shape[1])
-        lstm_model.train(X, y)
-        lstm_metrics = lstm_model.evaluate(X, y)
-        print(f"LSTM模型評估: {lstm_metrics}")
-    
-    print("\n模型測試完成！")
-
-if __name__ == "__main__":
-    main()

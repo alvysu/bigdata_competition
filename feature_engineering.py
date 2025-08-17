@@ -142,14 +142,25 @@ class FeatureEngineer:
             for j in range(i+1, len(temp_columns)):
                 col1, col2 = temp_columns[i], temp_columns[j]
                 result_df[f"{col1}_{col2}_product"] = df[col1] * df[col2]
-                result_df[f"{col1}_{col2}_ratio"] = df[col1] / (df[col2] + 1e-8)  # 避免除零
+                # 避免除零和無窮大值
+                ratio = df[col1] / (df[col2] + 1e-8)
+                ratio = np.where(np.isinf(ratio), 0, ratio)
+                ratio = np.where(np.isnan(ratio), 0, ratio)
+                result_df[f"{col1}_{col2}_ratio"] = ratio
         
         # 創建溫度統計特徵
-        result_df['temp_mean'] = df[temp_columns].mean(axis=1)
-        result_df['temp_std'] = df[temp_columns].std(axis=1)
-        result_df['temp_max'] = df[temp_columns].max(axis=1)
-        result_df['temp_min'] = df[temp_columns].min(axis=1)
+        temp_data = df[temp_columns]
+        result_df['temp_mean'] = temp_data.mean(axis=1)
+        result_df['temp_std'] = temp_data.std(axis=1)
+        result_df['temp_max'] = temp_data.max(axis=1)
+        result_df['temp_min'] = temp_data.min(axis=1)
         result_df['temp_range'] = result_df['temp_max'] - result_df['temp_min']
+        
+        # 清理無窮大和NaN值
+        for col in result_df.columns:
+            if col.startswith(('temp_', 'PT', 'TC', 'Motor', 'Spindle')):
+                result_df[col] = result_df[col].replace([np.inf, -np.inf], 0)
+                result_df[col] = result_df[col].fillna(0)
         
         logger.info(f"交互特徵創建完成，數據框形狀: {result_df.shape}")
         return result_df
@@ -174,12 +185,18 @@ class FeatureEngineer:
         # 溫度閾值特徵
         for col in temp_columns:
             result_df[f"{col}_above_threshold"] = (df[col] > self.temp_threshold).astype(int)
-            result_df[f"{col}_threshold_ratio"] = df[col] / self.temp_threshold
+            threshold_ratio = df[col] / self.temp_threshold
+            threshold_ratio = np.where(np.isinf(threshold_ratio), 0, threshold_ratio)
+            threshold_ratio = np.where(np.isnan(threshold_ratio), 0, threshold_ratio)
+            result_df[f"{col}_threshold_ratio"] = threshold_ratio
         
         # 變位量閾值特徵
         for col in disp_columns:
             result_df[f"{col}_above_threshold"] = (abs(df[col]) > self.disp_threshold).astype(int)
-            result_df[f"{col}_threshold_ratio"] = abs(df[col]) / self.disp_threshold
+            threshold_ratio = abs(df[col]) / self.disp_threshold
+            threshold_ratio = np.where(np.isinf(threshold_ratio), 0, threshold_ratio)
+            threshold_ratio = np.where(np.isnan(threshold_ratio), 0, threshold_ratio)
+            result_df[f"{col}_threshold_ratio"] = threshold_ratio
         
         logger.info(f"閾值特徵創建完成，數據框形狀: {result_df.shape}")
         return result_df

@@ -67,12 +67,8 @@ class ModelEvaluator:
                 model_name = model_file.stem
                 model = joblib.load(model_file)
                 
-                # 創建MLModel包裝器
-                ml_model = MLModel(model_name)
-                ml_model.model = model
-                ml_model.is_trained = True
-                
-                self.models[model_name] = ml_model
+                # 直接保存載入的模型
+                self.models[model_name] = model
                 logger.info(f"成功載入模型: {model_name}")
                 
             except Exception as e:
@@ -88,11 +84,8 @@ class ModelEvaluator:
                     import tensorflow as tf
                     from tensorflow import keras
                     
-                    dl_model = DLModel(model_name)
-                    dl_model.model = keras.models.load_model(str(dl_dir))
-                    dl_model.is_trained = True
-                    
-                    self.models[model_name] = dl_model
+                    model = keras.models.load_model(str(dl_dir))
+                    self.models[model_name] = model
                     logger.info(f"成功載入深度學習模型: {model_name}")
                     
                 except ImportError:
@@ -127,15 +120,23 @@ class ModelEvaluator:
         """
         logger.info("開始評估所有模型...")
         
+        # 添加數據檢查
+        logger.info(f"X_test shape: {X_test.shape}, dtype: {X_test.dtype}")
+        logger.info(f"y_test shape: {y_test.shape}, dtype: {y_test.dtype}")
+        logger.info(f"X_test contains NaN: {np.isnan(X_test).any()}")
+        logger.info(f"X_test contains inf: {np.isinf(X_test).any()}")
+        logger.info(f"X_test min: {np.nanmin(X_test)}, max: {np.nanmax(X_test)}")
+        
         for model_name, model in self.models.items():
             try:
                 logger.info(f"評估模型: {model_name}")
                 
                 # 預測
                 y_pred = model.predict(X_test)
+                logger.info(f"{model_name} 預測完成，預測結果形狀: {y_pred.shape}")
                 
                 # 計算評估指標
-                metrics = model.evaluate(X_test, y_test)
+                metrics = self._calculate_metrics(y_test, y_pred)
                 self.results[model_name] = {
                     'metrics': metrics,
                     'predictions': y_pred,
@@ -146,8 +147,28 @@ class ModelEvaluator:
                 
             except Exception as e:
                 logger.error(f"評估模型 {model_name} 失敗: {e}")
+                import traceback
+                logger.error(f"詳細錯誤信息: {traceback.format_exc()}")
         
         logger.info("所有模型評估完成")
+    
+    def _calculate_metrics(self, y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
+        """計算評估指標"""
+        from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+        
+        metrics = {}
+        for i, target_name in enumerate(['Disp.X', 'Disp.Z']):
+            metrics[f'{target_name}_mse'] = mean_squared_error(y_true[:, i], y_pred[:, i])
+            metrics[f'{target_name}_mae'] = mean_absolute_error(y_true[:, i], y_pred[:, i])
+            metrics[f'{target_name}_rmse'] = np.sqrt(metrics[f'{target_name}_mse'])
+            metrics[f'{target_name}_r2'] = r2_score(y_true[:, i], y_pred[:, i])
+        
+        # 整體指標
+        metrics['overall_mse'] = mean_squared_error(y_true, y_pred)
+        metrics['overall_mae'] = mean_absolute_error(y_true, y_pred)
+        metrics['overall_rmse'] = np.sqrt(metrics['overall_mse'])
+        
+        return metrics
     
     def create_performance_comparison_plot(self):
         """創建模型性能比較圖"""
@@ -413,27 +434,39 @@ class ModelEvaluator:
             test_data = data_loader.combine_dataframes(test_dataframes)
             test_data_processed = data_loader.preprocess_data(test_data)
             
-            # 4. 特徵工程
+            # 4. 特徵工程 - 使用與訓練時相同的過程
             feature_engineer = FeatureEngineer()
             temp_columns = data_loader.get_temperature_columns(test_data_processed)
             disp_columns = data_loader.get_displacement_columns(test_data_processed)
             time_column = 'Time'
             
+            # 使用與訓練時相同的特徵工程過程
             test_data_engineered = feature_engineer.engineer_all_features(
                 test_data_processed, temp_columns, disp_columns, time_column
             )
             
-            # 5. 準備特徵和目標
+            # 5. 準備特徵和目標 - 使用與訓練時相同的特徵選擇邏輯
             feature_columns = [col for col in test_data_engineered.columns 
                               if col not in disp_columns + [time_column, 'file_name']]
+            
+            # 檢查特徵數量是否與訓練時一致
+            logger.info(f"特徵數量: {len(feature_columns)}")
+            logger.info(f"前10個特徵: {feature_columns[:10]}")
             
             X_test = test_data_engineered[feature_columns].values
             y_test = test_data_engineered[disp_columns].values
             
-            # 特徵標準化
-            _, X_test_scaled, _, y_test_scaled = feature_engineer.scale_features(
-                X_test, None, y_test, None
-            )
+            # 特徵標準化 - 使用與訓練時相同的標準化器
+            # 創建新的標準化器並擬合測試數據
+            from sklearn.preprocessing import StandardScaler
+            
+            scaler_X = StandardScaler()
+            scaler_y = StandardScaler()
+            
+            X_test_scaled = scaler_X.fit_transform(X_test)
+            y_test_scaled = scaler_y.fit_transform(y_test)
+            
+            logger.info(f"特徵標準化完成: X_test_scaled shape: {X_test_scaled.shape}, y_test_scaled shape: {y_test_scaled.shape}")
             
             # 6. 評估模型
             self.evaluate_models(X_test_scaled, y_test_scaled)

@@ -1,70 +1,1006 @@
 ﻿feature,importance
-Disp. X_threshold_ratio,2021
-Disp. X_diff_1,1206
-Disp. X_lag_1,1136
-Disp. X_diff_2,748
-PT10,430
-Disp. X_rolling_mean_120,309
-Disp. X_rolling_median_120,307
-Disp. Z_threshold_ratio,275
-TC08,199
-Disp. X_rolling_min_120,150
-TC07,143
-PT01,131
-time_since_start,121
-PT03,115
-PT02,106
-PT09,105
-Disp. X_rolling_std_120,95
-Disp. Z_rolling_min_120,92
-Disp. X_rolling_max_120,74
-TC04,73
-Spindle Motor,72
-Disp. X_above_threshold,64
-PT08,63
-Disp. Z_rolling_mean_120,59
-PT04,55
-PT06,53
-TC02,49
-PT11,45
-Disp. Z_diff_2,42
-Disp. Z_diff_1,42
-TC03,41
-Disp. Z_lag_1,39
-TC05,37
-Disp. Z_rolling_std_120,34
-PT07,33
-Disp. Z_rolling_max_120,31
-Disp. Z_rolling_median_120,31
-PT13,27
-PT05,27
-Disp. X_lag_15,26
-TC01,26
-Disp. X_lag_30,23
-TC06,21
-PT12,20
-X Motor,20
-Z Motor,20
-Disp. Z_lag_10,17
-Disp. Z_lag_15,17
-Disp. X_lag_60,14
-Disp. Z_lag_3,14
-Disp. X_lag_5,14
-Disp. X_lag_10,12
-Disp. X_lag_3,11
-Disp. Z_lag_60,11
-Disp. Z_lag_30,9
-Disp. Z_lag_5,9
-Disp. Z_above_threshold,6
-temp_max,0
-temp_min,0
-temp_range,0
-temp_std,0
-temp_mean,0
-hour,0
-minute,0
-second,0
-hour_sin,0
-hour_cos,0
+Disp. X_threshold_ratio,1395
+Disp. X_diff_1,793
+Disp. X_lag_1,700
+Disp. X_diff_2,411
+Disp. X_rolling_median_120,166
+PT01_PT02_ratio,129
+Disp. X_rolling_mean_120,129
+temp_std,96
+Disp. Z_threshold_ratio,89
+Disp. Z_rolling_min_120,81
+PT08_PT09_ratio,59
+Disp. X_above_threshold,53
+Disp. X_rolling_min_120,52
+PT01_TC07_ratio,52
+PT01_PT05_ratio,50
+PT06_PT09_ratio,48
+PT02_PT05_ratio,47
+PT09_PT10_ratio,41
+PT08_Z Motor_ratio,39
+PT03_PT08_ratio,39
+PT02_PT03_ratio,36
+PT09_Z Motor_ratio,36
+PT03_PT05_ratio,34
+PT01_PT03_ratio,32
+PT04_PT05_ratio,32
+PT07_TC02_ratio,31
+PT02_Spindle Motor_ratio,29
+PT04_PT12_ratio,29
+PT04_TC04_ratio,29
+PT02_PT08_ratio,29
+PT09_X Motor_ratio,28
+PT03_Spindle Motor_ratio,27
+TC01_TC03_ratio,27
+PT08_X Motor_ratio,27
+PT01_TC01_ratio,26
+PT05_PT12_ratio,26
+temp_range,26
+PT01_PT08_ratio,25
+PT10,25
+PT08_PT10_ratio,24
+PT06_PT07_ratio,24
+PT06_PT08_ratio,24
+PT07_PT13_ratio,24
+PT05_PT06_ratio,24
+PT11_TC04_ratio,23
+PT05_PT13_ratio,23
+PT05_TC04_ratio,22
+PT05_PT11_ratio,22
+PT05_TC01_ratio,22
+PT05_PT08_ratio,22
+PT10_diff_2,21
+TC07_X Motor_ratio,21
+PT10_TC05_ratio,21
+PT04_PT07_ratio,21
+PT05_Z Motor_ratio,20
+PT01_X Motor_ratio,20
+PT11_PT13_ratio,20
+PT10_TC08_product,20
+PT04_TC02_ratio,20
+PT08_TC02_ratio,20
+PT08_TC07_ratio,20
+PT07_PT12_ratio,20
+PT04_PT13_ratio,20
+TC05_TC07_ratio,19
+PT10_Spindle Motor_product,19
+Disp. Z_rolling_mean_120,19
+TC01_TC04_ratio,19
+PT09_rolling_min_120,19
+PT06_X Motor_ratio,19
+PT09_TC01_ratio,19
+PT07_PT08_ratio,18
+PT03_TC05_ratio,18
+X Motor_Z Motor_ratio,18
+PT01_Spindle Motor_ratio,18
+PT07_X Motor_ratio,18
+PT06_PT10_ratio,18
+PT05_PT09_ratio,18
+PT02_TC06_ratio,17
+TC03_TC08_ratio,17
+PT10_TC07_ratio,17
+PT02_PT06_ratio,17
+PT01_Z Motor_ratio,17
+PT08_PT11_ratio,17
+Disp. Z_rolling_std_120,17
+Disp. X_rolling_std_120,17
+PT10_PT11_ratio,17
+PT12_TC01_ratio,17
+PT06_rolling_min_120,17
+TC08_Spindle Motor_ratio,17
+PT06_PT11_ratio,17
+Disp. X_rolling_max_120,16
+PT12_TC06_ratio,16
+PT03_TC07_ratio,16
+TC02_TC04_ratio,16
+PT10_TC01_ratio,16
+PT13_TC04_ratio,16
+PT04_PT08_ratio,16
+PT08_TC08_ratio,16
+PT11_PT12_ratio,16
+PT07_Z Motor_ratio,16
+PT07_TC04_ratio,16
+PT10_PT12_ratio,15
+PT10_Z Motor_product,15
+PT10_PT13_ratio,15
+PT02_PT12_ratio,15
+PT01_PT12_ratio,15
+PT10_X Motor_ratio,15
+PT10_TC04_ratio,15
+PT02_TC07_ratio,15
+PT12_Z Motor_ratio,14
+PT03_TC04_ratio,14
+PT03_Z Motor_ratio,14
+PT01_PT10_product,14
+Spindle Motor_Z Motor_ratio,14
+PT04_TC05_ratio,14
+PT01_TC06_ratio,14
+PT03_PT06_ratio,14
+PT10_X Motor_product,14
+PT04_TC07_ratio,14
+TC08_rolling_min_120,14
+TC03_X Motor_ratio,14
+Spindle Motor_X Motor_ratio,14
+temp_mean,14
+PT06_Z Motor_ratio,13
+TC01_TC06_ratio,13
+PT10_diff_1,13
+PT12_TC03_ratio,13
+TC07_Spindle Motor_ratio,13
+TC04_TC06_ratio,13
+PT08_TC04_ratio,13
+TC08_X Motor_ratio,13
+PT09_PT10_product,13
+PT10_TC01_product,13
+PT03_X Motor_ratio,13
+PT01_TC05_ratio,13
+TC04_TC05_ratio,13
+PT02_Z Motor_ratio,13
+PT05_PT10_ratio,13
+TC03_TC06_ratio,13
+PT02_PT10_product,12
+TC03_TC04_ratio,12
+PT09_PT13_ratio,12
+TC07_Z Motor_ratio,12
+TC04_Spindle Motor_ratio,12
+PT02_X Motor_ratio,12
+TC07_TC08_ratio,12
+PT06_TC07_ratio,12
+PT02_TC08_ratio,12
+PT13_TC07_ratio,12
+PT02_PT11_ratio,12
+Disp. Z_rolling_max_120,12
+PT13_Z Motor_ratio,12
+PT04_TC01_ratio,12
+PT09_PT11_ratio,12
+TC05_TC08_ratio,12
+TC04_X Motor_ratio,11
+PT10_TC02_ratio,11
+PT05_PT07_ratio,11
+PT09_TC04_ratio,11
+PT10_TC06_ratio,11
+TC05_TC06_ratio,11
+PT01_PT13_ratio,11
+TC01_X Motor_ratio,11
+PT04_PT06_ratio,11
+TC03_Spindle Motor_ratio,10
+Z Motor_rolling_std_120,10
+PT12_TC07_ratio,10
+PT06_TC01_ratio,10
+PT10_lag_15,10
+PT04_TC06_ratio,10
+TC04_TC08_ratio,10
+PT01_TC04_ratio,10
+PT13_TC05_ratio,10
+PT06_Spindle Motor_ratio,10
+PT01_TC08_ratio,10
+PT10_TC04_product,10
+PT01_rolling_min_120,10
+PT13_X Motor_ratio,10
+PT10_TC03_product,10
+PT01_PT06_ratio,10
+TC02_TC08_ratio,10
+PT02_PT07_ratio,10
+PT02_TC01_ratio,10
+PT02_TC03_ratio,10
+PT04_PT10_ratio,10
+PT10_Z Motor_ratio,9
+PT06_PT10_product,9
+PT04_Spindle Motor_ratio,9
+PT05_TC02_ratio,9
+PT10_TC07_product,9
+PT04_Z Motor_ratio,9
+PT07_rolling_max_120,9
+PT03_PT04_ratio,9
+Disp. Z_rolling_median_120,9
+TC03_TC05_ratio,9
+PT01_TC03_ratio,9
+TC05_Z Motor_ratio,9
+PT01_PT10_ratio,9
+TC02_Spindle Motor_ratio,9
+TC06_X Motor_ratio,9
+Disp. Z_diff_1,9
+PT04_PT09_ratio,9
+PT04_PT11_ratio,9
+PT02_TC04_ratio,9
+PT03_PT10_ratio,9
+PT12_PT13_ratio,9
+TC02_TC06_ratio,9
+PT07_PT11_product,8
+PT05_TC05_ratio,8
+PT02_PT10_ratio,8
+PT02_TC05_ratio,8
+PT06_rolling_mean_120,8
+PT02_PT09_ratio,8
+PT05_TC07_ratio,8
+PT06_Z Motor_product,8
+PT03_PT11_ratio,8
+PT03_PT13_ratio,8
+PT06_PT13_ratio,8
+PT10_TC03_ratio,8
+PT01_PT09_ratio,8
+PT01_PT07_ratio,8
+PT08_Spindle Motor_ratio,8
+PT06_PT12_ratio,8
+PT09_PT12_ratio,8
+TC08_rolling_max_120,8
+X Motor_rolling_mean_120,8
+PT01_diff_1,8
+PT08_PT13_ratio,8
+PT01,8
+PT05_TC08_ratio,8
+time_since_start,8
+TC01_TC08_ratio,8
+PT10_lag_1,8
+TC04_Z Motor_ratio,8
+TC05_X Motor_ratio,7
+TC01_TC07_ratio,7
+PT03_PT09_ratio,7
+TC01_rolling_max_120,7
+PT07_TC05_ratio,7
+PT03_PT10_product,7
+PT11_X Motor_ratio,7
+PT03_rolling_std_120,7
+PT11_Z Motor_ratio,7
+PT07_TC07_ratio,7
+TC06_Spindle Motor_ratio,7
+PT02_diff_2,7
+TC02_rolling_min_120,7
+TC02_TC05_ratio,7
+TC02_TC03_ratio,7
+PT05_rolling_min_120,7
+PT09_TC02_ratio,7
+PT03_TC08_ratio,7
+PT13_TC02_ratio,7
+PT04,7
+PT08_TC06_ratio,7
+PT11_TC06_ratio,7
+PT12_X Motor_ratio,7
+PT13_TC01_ratio,7
+PT08_rolling_mean_120,7
+Spindle Motor_rolling_mean_120,7
+Disp. Z_diff_2,7
+PT13_TC03_ratio,7
+PT08_rolling_median_120,7
+PT01_PT04_ratio,7
+PT13_TC06_ratio,7
+PT04_X Motor_ratio,7
+TC04_TC07_ratio,6
+PT03_TC01_ratio,6
+TC05_rolling_min_120,6
+TC07_rolling_max_120,6
+PT03_TC03_ratio,6
+PT03,6
+PT07_TC01_ratio,6
+PT11_TC01_ratio,6
+PT09_TC07_ratio,6
+Disp. X_lag_5,6
+PT02_TC04_product,6
+PT02_TC02_ratio,6
+PT02_PT04_ratio,6
+TC04_lag_1,6
+PT01_PT11_ratio,6
+TC08_diff_2,6
+PT02_PT12_product,6
+TC07_rolling_std_120,6
+PT01_rolling_mean_120,6
+TC08_X Motor_product,6
+PT06_TC08_ratio,6
+PT06_TC02_ratio,6
+PT03_rolling_max_120,6
+PT10_Spindle Motor_ratio,6
+temp_max,6
+TC01_rolling_median_120,6
+PT10_TC08_ratio,6
+PT05_PT10_product,6
+PT03_rolling_median_120,6
+TC08_Spindle Motor_product,6
+PT09,6
+PT06_TC05_ratio,6
+PT10_TC06_product,6
+PT10_PT13_product,6
+PT11_Spindle Motor_ratio,5
+PT07_Spindle Motor_product,5
+PT06_TC04_ratio,5
+PT07_TC06_ratio,5
+PT04_TC03_ratio,5
+PT02_PT13_ratio,5
+PT11_TC08_ratio,5
+PT07_TC06_product,5
+TC03_rolling_max_120,5
+PT04_TC08_ratio,5
+PT06_TC04_product,5
+PT11_TC03_ratio,5
+PT03_lag_1,5
+TC01_TC05_ratio,5
+PT12_TC04_ratio,5
+PT09_rolling_max_120,5
+TC01_TC02_ratio,5
+TC08,5
+TC07_lag_1,5
+TC07,5
+PT11,5
+PT04_rolling_max_120,5
+PT04_rolling_median_120,5
+PT05_rolling_std_120,5
+TC08_diff_1,5
+TC03_rolling_median_120,5
+PT02_rolling_max_120,5
+PT09_TC06_ratio,5
+Spindle Motor_rolling_std_120,5
+TC05_Spindle Motor_ratio,5
+PT11_TC07_ratio,5
+PT08_TC03_ratio,5
+PT05_TC06_ratio,5
+TC01_rolling_min_120,5
+PT01_rolling_max_120,5
+PT07_PT11_ratio,5
+TC08_rolling_mean_120,5
+TC08_Z Motor_ratio,5
+Disp. X_lag_60,5
+TC08_rolling_median_120,5
+PT03_TC02_ratio,5
+TC04_TC05_product,5
+PT03_PT07_ratio,5
+PT10_TC05_product,5
+PT10_lag_10,5
+PT07_TC03_ratio,5
+PT09_Spindle Motor_ratio,5
+PT10_lag_3,5
+Disp. X_lag_30,5
+TC06_TC08_ratio,4
+TC07_TC08_product,4
+TC06_TC07_ratio,4
+Spindle Motor_diff_1,4
+PT07,4
+TC07_lag_15,4
+PT03_X Motor_product,4
+PT02,4
+PT06_X Motor_product,4
+PT02_lag_1,4
+PT01_PT03_product,4
+PT04_PT10_product,4
+PT13_Spindle Motor_ratio,4
+PT02_TC08_product,4
+TC04_TC08_product,4
+TC01_Z Motor_ratio,4
+PT06_TC03_ratio,4
+TC02_TC07_ratio,4
+TC02_X Motor_ratio,4
+PT06_TC06_ratio,4
+PT10_lag_30,4
+TC07_lag_30,4
+PT05_rolling_max_120,4
+PT09_rolling_std_120,4
+PT09_diff_2,4
+TC04_rolling_median_120,4
+PT11_Spindle Motor_product,4
+TC04_rolling_max_120,4
+PT08_rolling_max_120,4
+PT09_TC05_ratio,4
+TC04_rolling_mean_120,4
+PT10_TC02_product,4
+PT08_rolling_min_120,4
+PT01_rolling_std_120,4
+PT02_rolling_std_120,4
+PT10_rolling_mean_120,4
+PT06_diff_2,4
+PT10_rolling_std_120,4
+PT10_rolling_median_120,4
+Disp. X_lag_3,4
+PT09_TC03_ratio,4
+Disp. Z_lag_1,4
+PT09_Spindle Motor_product,4
+Disp. X_lag_15,4
+Disp. Z_lag_3,4
+TC07_rolling_median_120,4
+PT03_TC08_product,3
+PT02_PT03_product,3
+PT11_TC05_ratio,3
+PT02_lag_60,3
+PT04_diff_2,3
+PT02_PT04_product,3
+PT11_TC04_product,3
+PT03_diff_2,3
+TC02_lag_3,3
+TC07_rolling_mean_120,3
+PT11_rolling_mean_120,3
+PT07_Spindle Motor_ratio,3
+PT03_PT12_ratio,3
+TC06_rolling_max_120,3
+TC06_rolling_min_120,3
+PT03_TC06_ratio,3
+X Motor_rolling_std_120,3
+Disp. Z_lag_60,3
+PT03_diff_1,3
+PT07_PT09_ratio,3
+TC03_TC04_product,3
+PT01_diff_2,3
+PT02_TC01_product,3
+PT01_TC08_product,3
+TC04_rolling_min_120,3
+PT11_Z Motor_product,3
+PT03_Z Motor_product,3
+TC03_Z Motor_ratio,3
+TC05_TC06_product,3
+PT09_TC07_product,3
+TC07_lag_60,3
+PT04_TC04_product,3
+PT05_Spindle Motor_ratio,3
+PT12_TC05_ratio,3
+Spindle Motor,3
+PT05_X Motor_ratio,3
+PT01_PT11_product,3
+PT08_TC01_ratio,3
+PT08_Spindle Motor_product,3
+PT12_X Motor_product,3
+PT01_PT06_product,3
+PT05_TC03_ratio,3
+PT12_TC03_product,3
+PT13_X Motor_product,3
+PT01_lag_15,3
+PT09_rolling_median_120,3
+TC08_lag_3,3
+PT12_TC02_ratio,3
+PT01_TC04_product,3
+PT05_TC08_product,3
+PT01_TC05_product,3
+PT08_TC05_ratio,3
+PT07_Z Motor_product,3
+PT07_rolling_median_120,2
+PT08_lag_1,2
+PT11_TC02_ratio,2
+PT03_TC05_product,2
+PT06,2
+temp_min,2
+PT08_lag_3,2
+PT07_rolling_std_120,2
+TC06_rolling_std_120,2
+PT10_PT12_product,2
+PT03_TC02_product,2
+PT06_rolling_median_120,2
+PT07_PT10_product,2
+TC06_rolling_median_120,2
+PT05_TC07_product,2
+PT03_PT13_product,2
+PT06_rolling_max_120,2
+TC05_rolling_max_120,2
+TC02_threshold_ratio,2
+TC06_TC07_product,2
+PT06_PT09_product,2
+PT11_rolling_max_120,2
+TC04_Z Motor_product,2
+PT12_rolling_min_120,2
+PT01_threshold_ratio,2
+PT04_X Motor_product,2
+PT03_lag_3,2
+PT03_lag_15,2
+PT02_rolling_mean_120,2
+PT11_TC03_product,2
+PT04_threshold_ratio,2
+PT05_PT06_product,2
+PT06_Spindle Motor_product,2
+PT01_lag_3,2
+TC07_Z Motor_product,2
+PT10_threshold_ratio,2
+PT06_PT11_product,2
+TC06_Z Motor_ratio,2
+Disp. Z_lag_10,2
+PT09_rolling_mean_120,2
+PT02_lag_5,2
+TC07_threshold_ratio,2
+TC04,2
+TC03,2
+PT07_PT10_ratio,2
+Spindle Motor_rolling_max_120,2
+PT08_PT10_product,2
+PT01_PT04_product,2
+TC01_TC06_product,2
+PT12_Spindle Motor_ratio,2
+PT08_Z Motor_product,2
+PT12_TC08_ratio,2
+PT02_PT11_product,2
+TC01_TC04_product,2
+PT08_diff_1,2
+PT02_PT09_product,2
+PT01_PT09_product,2
+PT01_TC02_ratio,2
+TC01_TC08_product,2
+PT02_TC02_product,2
+TC01_Spindle Motor_ratio,2
+TC02_TC06_product,2
+PT02_PT06_product,2
+TC06_lag_15,2
+TC01_lag_30,2
+TC03_lag_1,2
+PT09_TC04_product,2
+TC04_Spindle Motor_product,2
+PT01_Z Motor_product,2
+PT01_X Motor_product,2
+TC03_TC06_product,2
+Z Motor_diff_2,2
+PT02_Spindle Motor_product,2
+Z Motor_lag_15,2
+TC08_rolling_std_120,2
+PT09_X Motor_product,2
+PT09_lag_15,2
+TC07_diff_2,2
+TC04_diff_2,2
+PT09_lag_60,2
+PT09_TC08_ratio,2
+Spindle Motor_diff_2,2
+PT07_TC04_product,2
+Z Motor_rolling_mean_120,2
+PT13_TC08_ratio,2
+TC03_Z Motor_product,2
+TC03_X Motor_product,2
+PT08_TC02_product,2
+PT05_rolling_median_120,2
+PT02_TC07_product,2
+TC03_Spindle Motor_product,2
+Disp. X_lag_10,2
+TC03_TC08_product,2
+PT12_lag_5,2
+Z Motor_diff_1,2
+TC01_TC02_product,1
+PT06_threshold_ratio,1
+PT11_threshold_ratio,1
+PT13_Spindle Motor_product,1
+PT12_TC08_product,1
+PT08_PT12_ratio,1
+PT12_TC06_product,1
+PT08_PT13_product,1
+PT09_PT11_product,1
+PT13_TC04_product,1
+TC08_threshold_ratio,1
+Disp. Z_above_threshold,1
+PT12_TC07_product,1
+PT05_Z Motor_product,1
+PT11_TC02_product,1
+PT08_TC08_product,1
+PT12_TC05_product,1
+TC04_X Motor_product,1
+TC01_TC05_product,1
+TC02_TC08_product,1
+TC04_TC07_product,1
+PT08_TC03_product,1
+PT05_Spindle Motor_product,1
+PT09_TC08_product,1
+PT07_PT08_product,1
+PT10_PT11_product,1
+TC03_TC07_ratio,1
+TC06_Spindle Motor_product,1
+PT12_TC01_product,1
+TC02_Z Motor_ratio,1
+PT11_TC07_product,1
+TC07_Spindle Motor_product,1
+TC02_X Motor_product,1
+PT07_TC08_product,1
+PT03_threshold_ratio,1
+PT11_TC06_product,1
+TC02_TC07_product,1
+Spindle Motor_Z Motor_product,1
+X Motor_Z Motor_product,1
+PT07_TC08_ratio,1
+PT06_TC06_product,1
+PT11_TC05_product,1
+PT12_TC02_product,1
+TC02_TC04_product,1
+TC02_TC03_product,1
+PT09_TC03_product,1
+PT08_PT09_product,1
+PT02_threshold_ratio,1
+TC02_TC05_product,1
+PT03_TC03_product,1
+Spindle Motor_lag_1,1
+PT05_lag_15,1
+PT07_diff_2,1
+PT02_rolling_min_120,1
+PT08_diff_2,1
+PT01_rolling_median_120,1
+Disp. Z_lag_30,1
+PT05_lag_1,1
+PT11_diff_1,1
+PT04_lag_60,1
+PT12_diff_1,1
+Disp. Z_lag_15,1
+Disp. Z_lag_5,1
+PT13_diff_2,1
+PT04_lag_5,1
+PT10_lag_60,1
+PT11_lag_1,1
+TC03_diff_1,1
+PT03_lag_60,1
+TC04_diff_1,1
+TC05_diff_1,1
+TC05_diff_2,1
+PT03_lag_5,1
+PT02_lag_30,1
+PT02_lag_15,1
+PT11_lag_15,1
+PT01_PT02_product,1
+PT01_lag_30,1
+PT08_lag_5,1
+PT01_TC01_product,1
+PT01_lag_1,1
+PT02_rolling_median_120,1
+PT06_diff_1,1
+PT02_PT08_product,1
+PT03_rolling_mean_120,1
+PT07_lag_30,1
+PT13_rolling_std_120,1
+PT13_rolling_min_120,1
+PT13_rolling_max_120,1
+PT08_lag_15,1
+TC01_rolling_std_120,1
+TC02_rolling_mean_120,1
+PT11_rolling_min_120,1
+TC02_rolling_max_120,1
+TC02_rolling_median_120,1
+PT11_rolling_std_120,1
+PT10_rolling_min_120,1
+TC04_rolling_std_120,1
+TC05_rolling_mean_120,1
+TC05_rolling_std_120,1
+PT07_lag_3,1
+PT07_rolling_min_120,1
+Spindle Motor_rolling_median_120,1
+PT06_lag_30,1
+PT07_rolling_mean_120,1
+PT06_lag_15,1
+PT09_lag_5,1
+PT06_rolling_std_120,1
+PT05_rolling_mean_120,1
+PT09_lag_10,1
+PT02_diff_1,1
+PT04_rolling_std_120,1
+PT04_rolling_mean_120,1
+PT09_lag_30,1
+PT01_Spindle Motor_product,1
+PT12_rolling_median_120,1
+PT03_Spindle Motor_product,1
+TC02_lag_1,1
+PT13,1
+TC08_lag_5,1
+TC08_lag_1,1
+TC01_lag_5,1
+PT03_PT09_product,1
+TC05_lag_15,1
+TC06,1
+PT03_TC01_product,1
+TC07_lag_5,1
+TC06_lag_1,1
+TC06_lag_3,1
+TC08_lag_15,1
+PT04_PT06_product,1
+PT04_PT07_product,1
+PT04_TC06_product,1
+PT04_PT09_product,1
+PT04_TC05_product,1
+TC02,1
+PT04_PT12_product,1
+TC06_lag_5,1
+TC05,1
+PT04_TC01_product,1
+TC08_lag_10,1
+PT04_Z Motor_product,1
+PT03_PT05_product,1
+PT05_PT09_product,1
+PT05_TC04_product,1
+PT02_TC05_product,1
+TC05_lag_1,1
+PT02_TC06_product,1
+TC05_lag_3,1
+Z Motor,1
+PT05_PT12_product,1
+PT13_lag_60,1
+PT02_X Motor_product,1
+PT04_TC02_product,1
+PT12,1
+PT02_Z Motor_product,1
+PT03_PT04_product,1
+PT05_PT08_product,1
+PT08_lag_60,0
+TC03_lag_60,0
+TC01_TC07_product,0
+TC03_lag_30,0
+PT08_lag_10,0
+TC02_lag_60,0
+TC03_lag_15,0
+TC01_X Motor_product,0
+PT09_lag_3,0
+TC03_lag_5,0
+PT09_lag_1,0
+TC01_Z Motor_product,0
+TC03_lag_10,0
+PT08_lag_30,0
+TC01_Spindle Motor_product,0
+TC03_lag_3,0
+PT13_lag_15,0
+TC02_lag_30,0
+PT11_lag_60,0
+PT13_lag_10,0
+TC02_Z Motor_product,0
+TC02_Spindle Motor_product,0
+PT13_lag_5,0
+PT13_lag_3,0
+PT13_lag_1,0
+TC03_TC05_product,0
+PT12_lag_60,0
+PT12_lag_15,0
+TC03_TC07_product,0
+PT12_lag_10,0
+PT12_lag_3,0
+PT12_lag_1,0
+PT11_lag_30,0
+TC02_lag_15,0
+PT11_lag_10,0
+PT11_lag_5,0
+TC01_lag_1,0
+PT11_lag_3,0
+TC01_lag_3,0
+TC01_lag_10,0
+TC04_TC06_product,0
+PT10_lag_5,0
+TC01_lag_15,0
+TC01_lag_60,0
+PT13_lag_30,0
+TC02_lag_5,0
+TC02_lag_10,0
+PT12_lag_30,0
+PT06_lag_1,0
+PT07_lag_60,0
+PT12_threshold_ratio,0
+TC04_above_threshold,0
+TC03_threshold_ratio,0
+TC03_above_threshold,0
+TC02_above_threshold,0
+TC01_threshold_ratio,0
+TC01_above_threshold,0
+PT13_threshold_ratio,0
+PT13_above_threshold,0
+PT12_above_threshold,0
+TC05_above_threshold,0
+X Motor,0
+PT11_above_threshold,0
+PT10_above_threshold,0
+PT09_threshold_ratio,0
+PT09_above_threshold,0
+PT08_threshold_ratio,0
+PT08_above_threshold,0
+PT07_threshold_ratio,0
+TC04_threshold_ratio,0
+TC05_threshold_ratio,0
+PT06_above_threshold,0
+TC01,0
 minute_sin,0
+hour_cos,0
+hour_sin,0
+PT05,0
+second,0
+minute,0
+hour,0
+PT08,0
+Z Motor_threshold_ratio,0
+TC06_above_threshold,0
+Z Motor_above_threshold,0
+X Motor_threshold_ratio,0
+X Motor_above_threshold,0
+Spindle Motor_threshold_ratio,0
+Spindle Motor_above_threshold,0
+TC08_above_threshold,0
+TC07_above_threshold,0
+TC06_threshold_ratio,0
+PT07_above_threshold,0
+PT05_threshold_ratio,0
+TC05_TC07_product,0
+TC06_TC08_product,0
+PT05_lag_30,0
+PT05_lag_60,0
+TC04_lag_5,0
+TC06_Z Motor_product,0
+PT06_lag_3,0
+TC06_X Motor_product,0
+PT06_lag_5,0
+PT06_lag_10,0
+PT06_lag_60,0
+TC07_X Motor_product,0
+PT07_lag_1,0
+TC05_Z Motor_product,0
+TC05_X Motor_product,0
+PT07_lag_5,0
+TC05_Spindle Motor_product,0
+PT07_lag_10,0
+TC05_TC08_product,0
+PT07_lag_15,0
+PT05_lag_10,0
+PT05_lag_5,0
+PT05_above_threshold,0
+PT02_lag_10,0
+PT01_lag_5,0
+PT04_above_threshold,0
+PT01_lag_10,0
+PT03_above_threshold,0
+PT02_above_threshold,0
+PT01_lag_60,0
+PT01_above_threshold,0
+PT02_lag_3,0
+PT03_lag_10,0
+PT05_lag_3,0
+PT03_lag_30,0
+PT04_lag_1,0
+PT04_lag_3,0
+Spindle Motor_X Motor_product,0
+TC08_Z Motor_product,0
+PT04_lag_10,0
+PT04_lag_15,0
+PT04_lag_30,0
+TC04_lag_3,0
+PT05_TC06_product,0
+TC04_lag_10,0
+TC07_diff_1,0
+X Motor_diff_2,0
+PT08_TC01_product,0
+PT01_PT05_product,0
+PT01_PT07_product,0
+PT08_PT12_product,0
+PT01_PT08_product,0
+PT08_PT11_product,0
+PT01_PT12_product,0
+PT01_PT13_product,0
+PT01_TC02_product,0
+PT01_TC03_product,0
+PT01_TC06_product,0
+PT01_TC07_product,0
+PT07_X Motor_product,0
+PT02_PT05_product,0
+PT02_PT07_product,0
+PT02_PT13_product,0
+X Motor_diff_1,0
+TC06_diff_2,0
+PT02_TC03_product,0
+TC06_diff_1,0
+PT09_TC01_product,0
+PT09_PT13_product,0
+PT09_diff_1,0
+PT09_PT12_product,0
+PT11_diff_2,0
+PT12_diff_2,0
+PT13_diff_1,0
+TC01_diff_1,0
+PT08_X Motor_product,0
+TC01_diff_2,0
+TC02_diff_1,0
+TC02_diff_2,0
+TC03_diff_2,0
+PT08_TC07_product,0
+PT08_TC06_product,0
+PT08_TC05_product,0
+PT08_TC04_product,0
+PT07_TC07_product,0
+PT07_TC05_product,0
+PT07_diff_1,0
+PT06_TC05_product,0
+PT06_TC03_product,0
+PT04_TC07_product,0
+PT06_TC02_product,0
+PT04_TC08_product,0
+PT06_TC01_product,0
+PT04_Spindle Motor_product,0
+PT06_PT13_product,0
+PT06_PT12_product,0
+PT05_PT07_product,0
+PT05_PT11_product,0
+PT05_PT13_product,0
+PT05_TC01_product,0
+PT06_PT08_product,0
+PT05_TC02_product,0
+PT06_PT07_product,0
+PT05_TC03_product,0
+PT05_TC05_product,0
+PT04_TC03_product,0
+PT04_PT13_product,0
+PT07_TC03_product,0
+PT06_TC07_product,0
+PT07_TC02_product,0
+PT03_PT06_product,0
+PT07_TC01_product,0
+PT03_PT07_product,0
+PT07_PT13_product,0
+PT03_PT08_product,0
+PT07_PT12_product,0
+PT03_PT11_product,0
+PT03_PT12_product,0
+PT03_TC04_product,0
+PT07_PT09_product,0
+PT03_TC06_product,0
+PT03_TC07_product,0
+PT04_PT05_product,0
+PT04_PT08_product,0
+PT04_PT11_product,0
+PT06_TC08_product,0
+PT09_TC02_product,0
+PT05_diff_2,0
+TC04_lag_15,0
+PT13_TC01_product,0
+PT12_Spindle Motor_product,0
+TC08_lag_30,0
+TC08_lag_60,0
+PT05_X Motor_product,0
+Spindle Motor_lag_3,0
+Spindle Motor_lag_5,0
+Spindle Motor_lag_10,0
+Spindle Motor_lag_15,0
+Spindle Motor_lag_30,0
+Spindle Motor_lag_60,0
+PT12_TC04_product,0
+X Motor_lag_1,0
+X Motor_lag_3,0
+X Motor_lag_5,0
+X Motor_lag_10,0
+X Motor_lag_15,0
+X Motor_lag_30,0
+PT12_Z Motor_product,0
+TC07_lag_10,0
+PT12_PT13_product,0
+PT13_TC02_product,0
+TC04_lag_30,0
+TC04_lag_60,0
+TC01_TC03_product,0
+TC05_lag_5,0
+PT13_Z Motor_product,0
+TC05_lag_10,0
+TC05_lag_30,0
+TC05_lag_60,0
+PT13_TC08_product,0
+PT13_TC07_product,0
+PT13_TC06_product,0
+TC06_lag_10,0
+PT13_TC05_product,0
+TC06_lag_30,0
+TC06_lag_60,0
+TC07_lag_3,0
+PT13_TC03_product,0
+X Motor_lag_60,0
+Z Motor_lag_1,0
+PT05_diff_1,0
+TC01_rolling_mean_120,0
+TC03_rolling_mean_120,0
+TC03_rolling_std_120,0
+TC03_rolling_min_120,0
+TC05_rolling_median_120,0
+TC06_rolling_mean_120,0
+PT09_Z Motor_product,0
+TC07_rolling_min_120,0
+Spindle Motor_rolling_min_120,0
+X Motor_rolling_min_120,0
+X Motor_rolling_max_120,0
+X Motor_rolling_median_120,0
+Z Motor_rolling_min_120,0
+Z Motor_rolling_max_120,0
+Z Motor_rolling_median_120,0
+PT09_TC06_product,0
+PT09_TC05_product,0
+PT04_diff_1,0
+TC02_rolling_std_120,0
+PT13_rolling_median_120,0
+Z Motor_lag_3,0
+PT13_rolling_mean_120,0
+Z Motor_lag_5,0
+PT11_X Motor_product,0
+Z Motor_lag_10,0
+Z Motor_lag_30,0
+Z Motor_lag_60,0
+PT11_TC08_product,0
+PT03_rolling_min_120,0
+PT04_rolling_min_120,0
+PT11_TC01_product,0
+PT11_PT13_product,0
+PT11_PT12_product,0
+PT08_rolling_std_120,0
+PT10_rolling_max_120,0
+PT11_rolling_median_120,0
+PT12_rolling_mean_120,0
+PT12_rolling_std_120,0
+PT12_rolling_max_120,0
 minute_cos,0

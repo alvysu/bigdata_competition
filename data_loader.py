@@ -74,7 +74,7 @@ class DataLoader:
     
     def get_temperature_columns(self, df: pd.DataFrame) -> List[str]:
         """
-        獲取溫度感測器欄位名稱
+        獲取溫度欄位名稱
         
         Args:
             df: 數據框
@@ -82,18 +82,24 @@ class DataLoader:
         Returns:
             溫度欄位名稱列表
         """
-        # 假設溫度欄位命名為 Temp.1, Temp.2, ..., Temp.24
-        temp_columns = [f"Temp.{i}" for i in range(1, self.temp_sensor_count + 1)]
+        # 定義溫度相關欄位模式
+        temperature_patterns = [
+            'PT', 'TC',  # 壓力傳感器和溫度傳感器
+            'Motor',      # 馬達溫度
+            'Spindle'     # 主軸
+        ]
         
-        # 檢查實際存在的欄位
-        existing_temp_columns = [col for col in temp_columns if col in df.columns]
+        temperature_cols = []
+        for col in df.columns:
+            if any(pattern in col for pattern in temperature_patterns):
+                temperature_cols.append(col)
         
-        if not existing_temp_columns:
-            # 如果沒有找到預期的欄位，嘗試其他可能的命名模式
-            existing_temp_columns = [col for col in df.columns if 'temp' in col.lower() or '溫度' in col]
-            
-        logger.info(f"找到溫度欄位: {existing_temp_columns}")
-        return existing_temp_columns
+        # 排除時間和變位量欄位
+        temperature_cols = [col for col in temperature_cols 
+                          if col not in [self.time_column] + self.displacement_columns]
+        
+        logger.info(f"找到溫度欄位: {temperature_cols}")
+        return temperature_cols
     
     def get_displacement_columns(self, df: pd.DataFrame) -> List[str]:
         """
