@@ -8,7 +8,7 @@ DATA_CONFIG = {
     'train_data_path': './data/train/',  # 訓練數據路徑
     'test_data_path': './data/test/',    # 測試數據路徑
     'temp_sensor_count': 24,            # 溫度感測器數量
-    'displacement_columns': ['Disp.X', 'Disp.Z'],  # 變位量欄位
+    'displacement_columns': ['Disp. X', 'Disp. Z'],  # 變位量欄位
     'time_column': 'Time',              # 時間欄位
     'sample_rate': 1,                   # 採樣率(秒)
     'max_missing_ratio': 0.1,           # 新增：最大缺失值比例
